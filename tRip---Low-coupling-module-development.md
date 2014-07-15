@@ -1,4 +1,3 @@
-# tRip - Low coupling module development
 tRip intent to be a practical and lightweight tool to provide modularity and low coupling on your source code.
 
 ## Who is it for?
