@@ -21,7 +21,7 @@ public interface SourceOfData {
 
 // MonthPaymentCalculationJob.java
 @Stateless
-public class MonthPaymentCalculationJob implements Runnable {
+public class MonthPaymentCalculationJob {
 
 	@Provided
 	Storage storage;
@@ -44,8 +44,8 @@ public class Main {
 	// main method
 	public void main( String[] args ) {
 		final ServiceProvider provider = new ServiceProvider();
-		final Runnable job = provider.load( Runnable.class );
-		new Thread( job ).start();
+		final MonthPaymentCalculationJob job = provider.load( MonthPaymentCalculationJob .class );
+		job.run();
 	}
 }
 ```
@@ -153,6 +153,46 @@ Once you have provided a class as a service, you are able to ask ```ServiceProvi
 	final Runnable job = provider.load( Runnable.class );
 ```
 
-
 ### Manually providing services classes
+As mentioned before, is possible to provide data manually. The ```ServiceProvider``` class has helper methods that allows you to provide data or manage classes manually. Please consider the following sample classes.
+```java
+// Config.java
+public class Config {
+	final String host;
+	final int port;
 
+	public Config( String host, int port ) {
+		this.host = host;
+		this.port = port;
+	}
+}
+
+// ConfigurationPrinter.java
+public class ConfigurationPrinter {
+
+	@Provided Config config;
+
+	public void print(){
+		System.out.println( config.host + ":" + config.port );
+	}
+}
+
+// usage
+final Config config = new Config( "localhost", 8080 );
+final ServiceProvider provider = new ServiceProvider();
+provider.providerFor( Config.class, config );
+final ConfigurationPrinter printer = new ConfigurationPrinter();
+provider.provideOn( printer );
+printer.print();
+```
+The above example implementation show us two things:
+- how is possible to provide data to a managed classes through ```ServiceProvider.providerFor``` method
+- how is possible to manually manage an already created instance throught ```ServiceProvider.providerOn``` method.
+
+Most of developers will prefer automatic injection over programmatically code the injection, but some library developers will see usefulness of these methods to automate some repetitive routines or create a lifecycle to a specific API.
+
+### Measuring classes implementations
+```TODO```
+
+### Producing provided data
+```TODO```
