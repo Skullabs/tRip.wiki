@@ -192,7 +192,7 @@ The above example implementation show us two things:
 Most of developers will prefer automatic injection over programmatically code the injection, but some library developers will see usefulness of these methods to automate some repetitive routines or create a lifecycle to a specific API.
 
 ### Measuring classes implementations
-```TODO```.
+**_TODO_**
 
 ### Producing provided data
-```TODO```.
+**_TODO_**
