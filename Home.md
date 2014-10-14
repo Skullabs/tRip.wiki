@@ -20,7 +20,7 @@ tRip is basically two jars:
 ### Lets get started?
 Here is a little tour of tRip main features.
 - [Configuring a project with tRip](https://github.com/Skullabs/tRip/wiki/Configuring-a-project-with-tRip)
-- [Getting Started: My First Modular App](https://github.com/Skullabs/tRip/wiki/Getting-Started:-My-First-Modular-App)
+- [My First Modular App](https://github.com/Skullabs/tRip/wiki/Getting-Started:-My-First-Modular-App)
 - [Understanding ServiceProvider](https://github.com/Skullabs/tRip/wiki/Undertanding-ServiceProvider)
 - [The Injection Process](https://github.com/Skullabs/tRip/wiki/The-Injection-Process)
 - [Provinding Services](https://github.com/Skullabs/tRip/wiki/Providing-Services)
