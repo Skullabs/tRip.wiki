@@ -1,6 +1,6 @@
 To run a project with trip we will need to include tRip jars on classpath.
-- trip-core ( 27kb ): ( needed in runtime ) provide data for you as you need.
-- trip-processor ( 20kb ): it creates pre-cached data to make "dependency injection" fast and modular. You should have this jar available only in compilation time.
+- trip-core: ( needed in runtime ) provide data for you as you need.
+- trip-processor: it creates pre-cached data to make "dependency injection" fast and modular. You should have this jar available only in compilation time.
 
 **The easiest way to configure a tRip project is through maven.** Just include the following repository and dependency configuration on its respecitve places at your pom.xml.
 
