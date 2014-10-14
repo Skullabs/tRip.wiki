@@ -21,4 +21,4 @@ for ( MyService service : services )
 For further information on providing services please refer to [Provinding Services](https://github.com/Skullabs/tRip/wiki/Providing-Services) chapter.
 
 ## Detailed ServiceProvider API
-```TODO```
+``` Not documented yet ```
