@@ -106,41 +106,6 @@ public class Game {
 ```
 As you can see, no configuration was needed to expose your players and have them available to your game. tRip annotation Stateless have exposed your players as AvailablePlayers. Once you call ```ServiceProvider.loadAll``` it returns all services implementating the class you passed as argument.
 
-### Configuring a project with tRip
-To run our game, we will need to include tRip jars on classpath.
-- trip-core ( 27kb ): ( needed in runtime ) provide data for you as you need.
-- trip-processor ( 20kb ): it creates pre-cached data to make "dependency injection" fast and modular. You should have this jar available only in compilation time.
-
-**The easiest way to configure a tRip project is through maven.*** Just include the following repository and dependency configuration on its respecitve places at your pom.xml.
-
-```xml
-...
-	<repository>
-		<id>skullabs-release-repository</id>
-		<name>Texo Release Repository</name>
-		<url>http://skullabs.io:8081/content/repositories/PublicRelease/</url>
-		<releases><enabled>true</enabled></releases>
-		<snapshots><enabled>false</enabled></snapshots>
-	</repository>
-...
-	<properties>
-		<version.trip>1.0.1</version.trip>
-	</properties>
-...
-	<dependency>
-		<groupId>io.skullabs.trip</groupId>
-		<version>${version.trip}</version>
-		<artifactId>trip-core</artifactId>
-	</dependency>
-	<!-- As explained before, only needed in compilation time. -->
-	<dependency>
-		<groupId>io.skullabs.trip</groupId>
-		<version>${version.trip}</version>
-		<artifactId>trip-processor</artifactId>
-		<scope>provided</scope>
-	</dependency>
-...
-```
 ### Exporting and Running our Game
 Once we've finished our game its time to run and see it in action. The following command line show us how what is needed to run our game:
 
